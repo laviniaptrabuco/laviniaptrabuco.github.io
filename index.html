@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfólio de Lavínia Pedrosa Trabuco, desenvolvedora backend C#/.NET.">
+<meta property="og:title" content="Lavínia Trabuco · Portfólio">
+<meta property="og:description" content="Desenvolvedora backend C#/.NET. Apps, microsserviços e ferramentas.">
+<meta property="og:image" content="https://laviniaptrabuco.github.io/img/lavinia.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%234a36f5%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27white%27 text-anchor=%27middle%27%3ELT%3C/text%3E%3C/svg%3E">
+<title>Lavínia Trabuco · Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: apresentação longa no estilo Behance. Faixas de largura total, uma por capítulo; cada projeto ganha a cor da própria marca e mockups de celular.
+   Visual de cor única por escolha (cada faixa é uma peça de apresentação), então todas as cores são explícitas. */
+:root {
+  color-scheme: light;
+  --paper: #f4f2ff;
+  --ink: #15121f;
+  --ink-2: #4b4660;
+  --violet: #4a36f5;
+  --pink: #ff8fb8;
+  --sun: #ffd447;
+  --white: #ffffff;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; overflow-x: hidden; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); line-height: .95; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+
+.band { position: relative; overflow: hidden; }
+.in { max-width: 1240px; margin: 0 auto; padding-block: clamp(56px, 9vw, 120px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+/* Brilho/estrela */
+.spark { position: absolute; width: var(--s, 40px); aspect-ratio: 1; background: var(--c, var(--pink));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+@media (prefers-reduced-motion: no-preference) {
+  .spark { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: rotate(45deg) scale(.82); } }
+  .float { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { translate: 0 -8px; } }
+}
+
+/* Etiqueta de seleção (estilo Figma) */
+.sel { position: relative; display: inline-block; border: 1.5px dashed var(--violet); padding: 2px 14px; }
+.sel::before, .sel::after, .sel i::before, .sel i::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--white); border: 1.5px solid var(--violet); }
+.sel::before { left: -5px; top: -5px; } .sel::after { right: -5px; top: -5px; }
+.sel i::before { left: -5px; bottom: -5px; } .sel i::after { right: -5px; bottom: -5px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { border: 1.5px solid currentColor; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.tag-proj { display: inline-block; font-family: var(--serif); font-style: italic; font-size: 22px; padding: 2px 14px; border-radius: 999px; transform: rotate(-4deg); }
+
+/* ---------- Capa ---------- */
+.cover { background: var(--paper); }
+.cover .in { min-height: min(92vh, 860px); display: grid; align-content: space-between; gap: 40px; padding-top: calc(env(safe-area-inset-top, 0px) + 28px); }
+.cover-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 600; color: var(--violet); font-size: 15px; }
+.cover-top a { text-decoration: none; }
+.title-wrap { position: relative; text-align: center; display: grid; justify-items: center; gap: 0; padding-block: 40px; }
+.title-wrap .sel { font-family: var(--serif); font-style: italic; font-size: clamp(40px, 7.5vw, 96px); color: var(--pink); line-height: 1.1; transform: rotate(-3deg) translateY(18%); z-index: 2; background: rgba(255,255,255,.35); }
+.title-wrap h1 { font-size: clamp(76px, 17vw, 236px); font-weight: 800; letter-spacing: -.055em; color: var(--ink); }
+.title-wrap h1 span { color: var(--violet); }
+.app { position: absolute; width: clamp(54px, 7vw, 92px); border-radius: 22%; box-shadow: 0 14px 30px rgba(40,20,90,.22); }
+.folder { position: absolute; display: grid; justify-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.folder b { width: clamp(60px, 7vw, 84px); aspect-ratio: 1.3; background: #ffc3d8; border-radius: 6px 10px 10px 10px; position: relative; box-shadow: 0 8px 16px rgba(255,120,170,.25); }
+.folder b::before { content: ""; position: absolute; left: 0; top: -9px; width: 42%; height: 12px; background: #ffc3d8; border-radius: 6px 6px 0 0; }
+.cover-bottom { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.cover-bottom p { max-width: 44ch; font-size: 18px; color: var(--ink-2); }
+.scroll-cue { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); text-decoration: none; }
+
+/* ---------- Sobre ---------- */
+.about { background: var(--ink); color: #f1eefc; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.photo { position: relative; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 28px; border: 3px solid var(--sun); }
+.photo .tag-proj { position: absolute; right: -10px; bottom: 26px; background: var(--sun); color: var(--ink); }
+.about h2 { font-size: clamp(44px, 6vw, 80px); letter-spacing: -.03em; font-weight: 800; }
+.about h2 .it { color: var(--sun); font-size: 1.05em; }
+.about .lede { font-size: clamp(17px, 1.6vw, 20px); color: #cfcadf; max-width: 58ch; margin-top: 20px; }
+.about .lede b { color: var(--sun); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-top: 40px; }
+.cols h3 { font-family: var(--body); font-size: 18px; font-weight: 700; color: var(--sun); margin-bottom: 10px; line-height: 1.2; }
+.stars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.stars li { display: flex; gap: 10px; }
+.stars li::before { content: "✦"; color: var(--sun); }
+.stars small { color: #9a94ae; display: block; font-size: 13px; }
+.skills { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills span { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
+
+/* ---------- Índice ---------- */
+.index h2 { font-size: clamp(52px, 9vw, 128px); letter-spacing: -.045em; font-weight: 800; }
+.index h2 .it { color: var(--violet); }
+.idx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 56px; }
+.idx h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; display: flex; gap: 10px; align-items: baseline; }
+.idx h3 small { font-family: var(--mono); font-style: normal; font-size: 13px; color: var(--violet); }
+.idx ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.idx a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid #d8d3f0; font-weight: 600; font-size: 17px; }
+.idx a span { color: var(--ink-2); font-weight: 400; font-size: 14px; }
+.idx a:hover { color: var(--violet); border-color: var(--violet); }
+
+/* ---------- Projeto (padrão) ---------- */
+.proj-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.proj-grid.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.proj-grid.rev .copy { order: 2; }
+.copy { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.copy .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.copy h2 { font-size: clamp(60px, 9vw, 120px); font-weight: 800; letter-spacing: -.05em; }
+.copy .about-p { font-size: 18px; max-width: 46ch; }
+.copy .about-p b { font-weight: 700; }
+.copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
+.copy li { display: flex; gap: 10px; }
+.copy li::before { content: "✦"; }
+.stage { position: relative; min-width: 0; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 24px); }
+
+/* Celular */
+.phone { width: clamp(150px, 18vw, 232px); aspect-ratio: 9 / 19; border-radius: 34px; background: #0f0d14; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.28); position: relative; flex: none; max-width: 100%; }
+.phone::before { content: ""; position: absolute; top: 15px; left: 50%; translate: -50% 0; width: 30%; height: 15px; background: #0f0d14; border-radius: 99px; z-index: 3; }
+.phone .scr { width: 100%; height: 100%; border-radius: 26px; overflow: hidden; position: relative; }
+.phone .scr > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone.tilt-l { transform: rotate(-7deg) translateY(24px); }
+.phone.tilt-r { transform: rotate(6deg) translateY(36px); }
+.phone.big { width: clamp(176px, 21vw, 268px); z-index: 2; }
+
+/* Tela feita em HTML (mock) */
+.ui { height: 100%; padding: 36px 12px 12px; display: grid; align-content: start; gap: 8px; font-size: 11px; }
+.ui .h { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.05; }
+.ui .sub { font-size: 10.5px; opacity: .75; }
+.ui .row { border-radius: 10px; padding: 8px 9px; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.ui .row i { font-style: normal; opacity: .7; }
+.ui .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.ui .btn { border-radius: 10px; padding: 9px; text-align: center; font-weight: 700; }
+.ui .tabs { position: absolute; left: 9px; right: 9px; bottom: 9px; display: flex; justify-content: space-around; padding: 8px 4px 10px; font-size: 9px; font-weight: 600; border-radius: 0 0 26px 26px; }
+
+/* ---------- Cabeção ---------- */
+.cabecao { background: #6a3fa0; color: #fff8ea; }
+.cabecao .tag-proj { background: #ffd54a; color: #2b1452; }
+.cabecao .pill { color: #ffd54a; }
+.cabecao .icon { width: 76px; border-radius: 20px; }
+.cabecao .bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px; }
+.cabecao .stage { padding-bottom: 40px; }
+
+/* ---------- ChefLia ---------- */
+.cheflia { background: #c9561c; color: #faf6f0; }
+.cheflia .tag-proj { background: #faf6f0; color: #c9561c; }
+.cheflia .icon { width: 76px; border-radius: 20px; box-shadow: 0 0 0 2px rgba(250,246,240,.4); }
+.cheflia .ui { background: #faf6f0; color: #2a211a; }
+.cheflia .ui .row { background: #fff; border: 1px solid #e6dccd; }
+.cheflia .ui .btn { background: #c9561c; color: #fff; }
+.cheflia .ui .tabs { background: #fff; color: #75685b; border-top: 1px solid #e6dccd; }
+.cheflia .ui .tabs b { color: #c9561c; }
+.cheflia .big-word { position: absolute; right: -2%; bottom: -6%; font-family: var(--display); font-weight: 800; font-size: clamp(120px, 22vw, 320px); letter-spacing: -.06em; color: rgba(255,255,255,.08); line-height: .8; pointer-events: none; }
+
+/* ---------- Ateliê ---------- */
+.atelie { background: #a8b7a0; color: #24352a; }
+.atelie .tag-proj { background: #ebc3c5; color: #344a3c; }
+.atelie .noma { width: clamp(180px, 24vw, 320px); flex: none; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); align-self: end; }
+.atelie .ui { background: #f7f1e7; color: #344a3c; }
+.atelie .ui .row { background: #fff; }
+.atelie .ui .tot { background: #344a3c; color: #fff; }
+.atelie .ui .chip { background: #ebc3c5; border-radius: 99px; padding: 3px 8px; font-weight: 700; font-size: 9.5px; }
+.atelie .ui .tabs { background: #fff; color: #6b7a6e; }
+.atelie .ui .tabs b { color: #344a3c; }
+.atelie .bubble { position: absolute; top: 4%; left: 2%; background: #f7f1e7; color: #344a3c; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 14px; font-weight: 600; max-width: 220px; box-shadow: 0 10px 24px rgba(30,50,35,.18); }
+
+/* ---------- Romilda ---------- */
+.romilda { background: #fff7ec; color: #4a2c24; }
+.romilda .tag-proj { background: #b9693e; color: #fff7ec; }
+.romilda .photo-r { width: 100%; border-radius: 24px; box-shadow: 0 30px 60px rgba(74,44,36,.18); }
+.romilda .stage { display: grid; position: relative; }
+.romilda .phone { position: absolute; right: 4%; bottom: -12%; }
+.romilda .ui { background: #fff7ec; color: #4a2c24; }
+.romilda .ui .row { background: #fff; border: 1px solid #e9cfae; }
+.romilda .ui .ok { background: #e3efdc; color: #3d6b2f; border-radius: 99px; padding: 2px 7px; font-weight: 700; font-size: 9px; }
+.romilda .ui .no { background: #f6e0d6; color: #8f4729; border-radius: 99px; padding: 2px 7px; font-weight: 700; font-size: 9px; }
+.romilda .ui .btn { background: #8f4729; color: #fff; }
+.romilda .icon { width: 76px; border-radius: 20px; }
+
+/* ---------- FIAP ---------- */
+.fiap { background: radial-gradient(110% 80% at 85% 0%, #2a3aa8 0%, #0c1030 55%); color: #e6e9ff; }
+.fiap .tag-proj { background: #8f9cff; color: #0c1030; }
+.fiap .pill { color: #b9c2ff; }
+.fiap .copy h2 { font-size: clamp(48px, 7vw, 96px); }
+.arch { width: 100%; display: grid; gap: 14px; justify-items: center; font-family: var(--mono); font-size: 12.5px; }
+.arch .rowx { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.arch .node { border: 1px solid rgba(170,185,255,.5); background: rgba(130,150,255,.1); border-radius: 10px; padding: 9px 14px; text-align: center; }
+.arch .node small { display: block; opacity: .6; font-size: 10.5px; margin-top: 2px; }
+.arch .k { background: #4a36f5; border-color: #4a36f5; color: #fff; padding: 11px 26px; font-weight: 500; }
+.arch .db { border-radius: 50% / 24%; padding: 13px 14px; }
+.arch .wire { width: 1.5px; height: 18px; background: linear-gradient(#8f9cff, transparent); }
+.arch .cloud { border: 1px dashed rgba(170,185,255,.5); border-radius: 18px; padding: 18px; display: grid; gap: 14px; justify-items: center; width: 100%; }
+.arch .cloud > small { letter-spacing: .14em; text-transform: uppercase; opacity: .7; font-size: 10.5px; }
+.phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
+.phases div { border-top: 2px solid #8f9cff; padding-top: 12px; display: grid; gap: 4px; }
+.phases b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; color: #8f9cff; line-height: 1; }
+.phases h4 { font-family: var(--body); font-size: 15px; line-height: 1.25; }
+.phases p { font-size: 13.5px; color: #aeb5d8; }
+.repos { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: 13px; }
+.repos a { color: #b9c2ff; }
+
+/* ---------- Coral ---------- */
+.coral { background: linear-gradient(175deg, #8ee6ea 0%, #2bb2c6 45%, #0d6b8c 100%); color: #06303d; }
+.coral .copy { color: #04303f; }
+.coral .tag-proj { background: #ffd89e; color: #0d6b8c; }
+.coral .ui { background: #f2fbfb; color: #0b3c4a; }
+.coral .ui .row { background: #fff; border: 1px solid #cdeaee; }
+.coral .ui .search { background: #fff; border: 1px solid #cdeaee; border-radius: 99px; padding: 7px 10px; opacity: .8; }
+.coral .ui .fish { width: 22px; height: 14px; border-radius: 50% 40% 40% 50%; background: #2bb2c6; position: relative; display: inline-block; margin-right: 6px; vertical-align: middle; }
+.coral .ui .fish::after { content: ""; position: absolute; right: -6px; top: 2px; border-left: 7px solid #2bb2c6; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.coral .waves { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: repeating-radial-gradient(circle at 15px -6px, transparent 0 13px, rgba(255,255,255,.45) 14px 15px, transparent 16px 30px); background-size: 30px 24px; opacity: .8; }
+
+/* ---------- Cards ---------- */
+.cards { background: #ffd447; color: #2b2410; }
+.cards .tag-proj { background: #2b2410; color: #ffd447; }
+.deck { position: relative; width: min(420px, 90%); aspect-ratio: 3 / 2; }
+.fc { position: absolute; inset: 0; border-radius: 22px; background: #fffaf0; box-shadow: 0 18px 40px rgba(90,60,0,.22); padding: 24px 26px; display: grid; align-content: space-between; }
+.fc:nth-child(1) { transform: rotate(-10deg) translate(-14%, 8%); background: #ffe9a6; }
+.fc:nth-child(2) { transform: rotate(7deg) translate(12%, 4%); background: #fff3cf; }
+.fc small { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a6d1c; }
+.fc b { font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); line-height: 1.12; letter-spacing: -.01em; }
+.fc .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.fc .opts span { border: 1.5px solid #2b2410; border-radius: 99px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; }
+
+/* ---------- Fim ---------- */
+.end { background: var(--violet); color: #fff; text-align: center; }
+.end h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(84px, 16vw, 220px); letter-spacing: -.02em; line-height: .9; }
+.end p { font-size: 19px; margin-top: 18px; opacity: .9; }
+.contact { margin-top: 36px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.contact a { background: #fff; color: var(--violet); text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+.contact a:hover { background: var(--sun); color: var(--ink); }
+.mail { margin-top: 22px; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; border: 1.5px solid rgba(255,255,255,.5); border-radius: 999px; padding: 8px 8px 8px 22px; max-width: 100%; }
+.mail span { font-size: clamp(16px, 2.2vw, 22px); font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+.mail button { border: 0; background: var(--sun); color: var(--ink); font: inherit; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.end .in { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 9vw, 120px)); }
+
+@media (max-width: 900px) {
+  .about-grid, .proj-grid, .proj-grid.rev { grid-template-columns: minmax(0, 1fr); }
+  .proj-grid.rev .copy { order: 0; }
+  .photo { max-width: 360px; }
+  .idx { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .romilda .phone { position: relative; right: auto; bottom: auto; margin: -80px auto 0; }
+}
+@media (max-width: 560px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .phone { width: 42vw; }
+  .phone.big { width: 46vw; }
+  .stage .hide-sm { display: none; }
+  .app, .folder { transform: scale(.75); }
+  .phases { grid-template-columns: minmax(0, 1fr); }
+}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+</style>
+</head>
+<body>
+<!-- CAPA -->
+<header class="band cover">
+  <div class="in">
+    <div class="cover-top">
+      <span>Lavínia Pedrosa Trabuco</span>
+      <a href="https://github.com/laviniaptrabuco" target="_blank" rel="noopener">github.com/laviniaptrabuco</a>
+    </div>
+
+    <div class="title-wrap">
+      <span class="sel"><i></i>desenvolvedora</span>
+      <h1>portfó<span>lio</span></h1>
+
+      <img class="app float" src="img/cabecao-icone.png" alt="" style="left:2%;top:4%;rotate:-8deg">
+      <img class="app float" src="img/cheflia-icone.png" alt="" style="right:4%;top:0;rotate:9deg;animation-delay:-1.4s">
+      <img class="app float" src="img/romilda-icone.png" alt="" style="left:9%;bottom:-6%;rotate:6deg;animation-delay:-2.6s">
+      <img class="app float" src="img/noma-rosto.webp" alt="" style="right:10%;bottom:-4%;rotate:-6deg;border-radius:50%;animation-delay:-.7s">
+      <span class="folder" style="left:22%;top:-8%"><b></b>apps</span>
+      <span class="folder" style="right:24%;top:-12%"><b></b>back-end</span>
+      <span class="folder" style="left:42%;bottom:-16%"><b></b>ferramentas</span>
+      <span class="spark" style="--s:44px;left:30%;top:6%"></span>
+      <span class="spark" style="--s:30px;right:3%;top:52%;--c:var(--violet)"></span>
+      <span class="spark" style="--s:24px;left:1%;top:58%;--c:var(--sun)"></span>
+    </div>
+
+    <div class="cover-bottom">
+      <p>Back-end em C#/.NET há 7 anos. Nas horas vagas, crio apps para quem está perto de mim.</p>
+      <a class="scroll-cue" href="#sobre">role para conhecer ↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE -->
+<section class="band about" id="sobre">
+  <div class="in about-grid">
+    <div class="photo">
+      <img src="img/lavinia.jpg" alt="Retrato de Lavínia Pedrosa Trabuco">
+      <span class="tag-proj">oi, prazer!</span>
+    </div>
+    <div>
+      <p class="eyebrow" style="color:#9a94ae">sobre mim</p>
+      <h2 style="margin-top:14px">Eu sou a <span class="it">Lavínia</span></h2>
+      <p class="lede">Sou desenvolvedora backend em <b>C#/.NET, Java e Kotlin</b>, com projetos para o setor de energia (CPFL, Celesc, Neoenergia), saúde e grandes empresas como Petrobras, Vale e Sicoob. Gosto de achar a <b>causa raiz</b> dos problemas, e não só tratar os sintomas. Hoje faço pós em Arquitetura de Sistemas .NET na FIAP.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Experiência</h3>
+          <ul class="stars">
+            <li><span>FinX<small>Desenvolvedora backend · 2025–2026</small></span></li>
+            <li><span>Codex<small>Desenvolvedora e líder técnica · 2023–2025</small></span></li>
+            <li><span>Act Digital<small>Desenvolvedora Java · 2022–2023</small></span></li>
+            <li><span>EY<small>Consultora · 2020–2022</small></span></li>
+            <li><span>Kaffa Mobile<small>Desenvolvedora · 2019–2020</small></span></li>
+            <li><span>CPFL Energia<small>Estágio · 2018–2019</small></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Formação</h3>
+          <ul class="stars">
+            <li><span>Pós em Arquitetura de Sistemas .NET<small>FIAP · em andamento</small></span></li>
+            <li><span>Análise e Desenvolvimento de Sistemas<small>IFSP · 2021</small></span></li>
+            <li><span>Técnico em Informática<small>Bento Quirino · 2013</small></span></li>
+          </ul>
+          <h3 style="margin-top:24px">Destaque</h3>
+          <ul class="stars">
+            <li><span>Agenda da Vale de 5 min para 4 s<small>otimização de SQL Server · 98% mais rápido</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skills" aria-label="Competências técnicas">
+        <span>C#</span><span>.NET 8</span><span>Java</span><span>Kotlin</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span><span>Redis</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>Azure</span><span>Kong</span><span>Camunda</span><span>JavaScript</span><span>React</span><span>Firebase</span><span>Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÍNDICE -->
+<section class="band index" id="indice">
+  <div class="in">
+    <p class="eyebrow" style="color:var(--violet)">índice</p>
+    <h2 style="margin-top:12px">o que você vai <span class="it">ver</span></h2>
+    <div class="idx">
+      <div>
+        <h3><small>01</small>apps</h3>
+        <ul>
+          <li><a href="#cabecao">Cabeção <span>quiz Android</span></a></li>
+          <li><a href="#cheflia">ChefLia <span>plano alimentar</span></a></li>
+          <li><a href="#atelie">Ateliê Nonoma <span>gestão</span></a></li>
+          <li><a href="#romilda">Romilda Doces <span>vendas</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><small>02</small>back-end</h3>
+        <ul>
+          <li><a href="#fiap">FIAP Cloud Games <span>microsserviços</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><small>03</small>ferramentas</h3>
+        <ul>
+          <li><a href="#coral">Wiki Coral Island <span>tradução</span></a></li>
+          <li><a href="#cards">Cards de Estudo <span>revisão</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CABEÇÃO -->
+<section class="band cabecao" id="cabecao">
+  <span class="bg-grid" aria-hidden="true"></span>
+  <div class="in proj-grid">
+    <div class="copy">
+      <div class="top"><img class="icon" src="img/cabecao-icone.png" alt=""><span class="tag-proj">projeto 1</span></div>
+      <h2>cabeção</h2>
+      <p class="about-p"><b>Quiz de conhecimentos gerais</b> para estudar e disputar com a turma. Cada resposta ensina alguma coisa: vem com explicação, imagem e fonte.</p>
+      <ul>
+        <li>Desafio do dia, partida rápida, sobrevivência e modo estudo</li>
+        <li>Ranking por turma com convite por link</li>
+        <li>Sequência de dias, XP, missões e 14 conquistas</li>
+      </ul>
+      <div class="pills"><span class="pill">Android</span><span class="pill">Capacitor</span><span class="pill">Firebase</span><span class="pill">Python</span></div>
+    </div>
+    <div class="stage">
+      <div class="phone tilt-l hide-sm"><div class="scr"><img src="img/cabecao-pergunta.jpg" alt="Pergunta sobre O Pequeno Príncipe no Cabeção" loading="lazy"></div></div>
+      <div class="phone big"><div class="scr"><img src="img/cabecao-inicio.jpg" alt="Tela inicial do Cabeção com o desafio do dia" loading="lazy"></div></div>
+      <div class="phone tilt-r"><div class="scr"><img src="img/cabecao-explicacao.jpg" alt="Explicação depois da resposta certa sobre Van Gogh" loading="lazy"></div></div>
+      <span class="spark" style="--s:36px;--c:#ffd54a;right:2%;top:2%"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CHEFLIA -->
+<section class="band cheflia" id="cheflia">
+  <span class="big-word" aria-hidden="true">chef</span>
+  <div class="in proj-grid rev">
+    <div class="copy">
+      <div class="top"><img class="icon" src="img/cheflia-icone.png" alt=""><span class="tag-proj">projeto 2</span></div>
+      <h2>cheflia</h2>
+      <p class="about-p">O plano da nutricionista vira rotina: <b>o que comer hoje, o que tem em casa e o que falta comprar.</b></p>
+      <ul>
+        <li>Lista de compras que desconta a despensa e usa embalagens reais</li>
+        <li>Foto do cupom fiscal vira itens em casa, com IA (Gemini)</li>
+        <li>Casa compartilhada por convite e histórico com fotos</li>
+        <li>Testes do app inteiro com Firebase falso em memória</li>
+      </ul>
+      <div class="pills"><span class="pill">PWA</span><span class="pill">JavaScript</span><span class="pill">Firebase AI</span></div>
+    </div>
+    <div class="stage">
+      <div class="phone big tilt-l"><div class="scr"><div class="ui">
+        <span class="sub">quarta-feira</span><span class="h">Hoje · Almoço</span>
+        <div class="row"><span><span class="dot" style="background:#4e9a52"></span>Brócolis</span><i>100 g</i></div>
+        <div class="row"><span><span class="dot" style="background:#b5523b"></span>Frango grelhado</span><i>120 g</i></div>
+        <div class="row"><span><span class="dot" style="background:#c08a2e"></span>Arroz integral</span><i>4 col.</i></div>
+        <div class="row"><span><span class="dot" style="background:#4f86b8"></span>Iogurte</span><i>1 pote</i></div>
+        <div class="btn">Comi isso</div>
+        <div class="tabs"><b>Hoje</b><span>Compras</span><span>Em casa</span></div>
+      </div></div></div>
+      <div class="phone tilt-r"><div class="scr"><div class="ui">
+        <span class="sub">próximos 3 dias</span><span class="h">Compras</span>
+        <div class="row"><span>Brócolis</span><i>2 cabeças</i></div>
+        <div class="row"><span>Ovos</span><i>1 caixa</i></div>
+        <div class="row"><span>Aveia</span><i>1 pacote</i></div>
+        <div class="row" style="background:#fbe3d2;border-color:#fbe3d2"><span>Ler cupom fiscal</span><i>IA</i></div>
+        <div class="tabs"><span>Hoje</span><b>Compras</b><span>Em casa</span></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATELIÊ -->
+<section class="band atelie" id="atelie">
+  <div class="in proj-grid">
+    <div class="copy">
+      <div class="top"><span></span><span class="tag-proj">projeto 3</span></div>
+      <h2>ateliê nonoma</h2>
+      <p class="about-p">Sistema de gestão de um negócio de impressão 3D: <b>orçamento, pedidos, fila da impressora, estoque e lucro.</b></p>
+      <ul>
+        <li>Preço com filamento, energia, depreciação, mão de obra, embalagem e margem</li>
+        <li>PDF de orçamento com a identidade da marca</li>
+        <li>Mensagens por etapa no WhatsApp, com a atendente Noma</li>
+        <li>Lucro por hora de impressora</li>
+      </ul>
+      <div class="pills"><span class="pill">React</span><span class="pill">Firebase</span><span class="pill">jsPDF</span><span class="pill">GitHub Actions</span></div>
+    </div>
+    <div class="stage">
+      <span class="bubble">Bom dia! Hoje tem 2 entregas e 1 pedido para cobrar.</span>
+      <img class="noma" src="img/noma.webp" alt="Noma, a atendente ilustrada do ateliê" loading="lazy">
+      <div class="phone big"><div class="scr"><div class="ui">
+        <span class="sub">novo pedido</span><span class="h">Orçamento</span>
+        <div class="row"><span>Filamento</span><i>PLA · 86 g</i></div>
+        <div class="row"><span>Impressão</span><i>6 h 20</i></div>
+        <div class="row"><span>Embalagem</span><i>Caixa P</i></div>
+        <div class="row"><span>Margem</span><i>automática</i></div>
+        <div class="row tot"><b>Gerar PDF</b><span>↓</span></div>
+        <div class="row"><span>Fila</span><span class="chip">3 na frente</span></div>
+        <div class="tabs"><span>Início</span><b>Orçar</b><span>Pedidos</span><span>Estoque</span></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROMILDA -->
+<section class="band romilda" id="romilda">
+  <div class="in proj-grid rev">
+    <div class="copy">
+      <div class="top"><img class="icon" src="img/romilda-icone.png" alt=""><span class="tag-proj">projeto 4</span></div>
+      <h2>romilda doces</h2>
+      <p class="about-p">Caderninho digital de uma doceria artesanal: <b>quem pegou doce, quantos e se já pagou.</b></p>
+      <ul>
+        <li>Funciona sem internet e sincroniza depois</li>
+        <li>Só e-mails autorizados entram</li>
+        <li>Segue a identidade visual da marca</li>
+      </ul>
+      <div class="pills"><span class="pill">PWA</span><span class="pill">Offline</span><span class="pill">Firestore</span></div>
+    </div>
+    <div class="stage">
+      <img class="photo-r" src="img/romilda-embalagem.jpg" alt="Caixa e pote com o logo da Romilda Pedrosa Doces Artesanais" loading="lazy">
+      <div class="phone"><div class="scr"><div class="ui">
+        <span class="sub">vendas da semana</span><span class="h">Quem pegou</span>
+        <div class="row"><span>Ana · 2 pudins</span><span class="ok">pago</span></div>
+        <div class="row"><span>Bruno · 1 bolo</span><span class="no">deve</span></div>
+        <div class="row"><span>Carla · 4 brownies</span><span class="ok">pago</span></div>
+        <div class="btn">+ Anotar venda</div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIAP -->
+<section class="band fiap" id="fiap">
+  <div class="in">
+    <div class="proj-grid">
+      <div class="copy">
+        <div class="top"><span class="eyebrow" style="color:#8f9cff">pós · FIAP</span><span class="tag-proj">projeto 5</span></div>
+        <h2>fiap cloud games</h2>
+        <p class="about-p">Plataforma de venda de jogos que fiz <b>sozinha</b> (o desafio previa grupos). Começou como monolito e virou <b>microsserviços orientados a eventos</b> rodando em Kubernetes na Azure.</p>
+        <div class="pills"><span class="pill">.NET 8</span><span class="pill">RabbitMQ</span><span class="pill">Kong</span><span class="pill">AKS</span><span class="pill">Terraform</span><span class="pill">80 testes</span></div>
+        <div class="repos">
+          <a href="https://github.com/laviniaptrabuco/fcg-orchestration" target="_blank" rel="noopener">orchestration ↗</a>
+          <a href="https://github.com/laviniaptrabuco/fcg-users-api" target="_blank" rel="noopener">users-api ↗</a>
+          <a href="https://github.com/laviniaptrabuco/fcg-catalog-api" target="_blank" rel="noopener">catalog-api ↗</a>
+          <a href="https://github.com/laviniaptrabuco/fcg-payments-api" target="_blank" rel="noopener">payments-api ↗</a>
+          <a href="https://github.com/laviniaptrabuco/fcg-notifications-serverless" target="_blank" rel="noopener">notifications ↗</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="arch" role="img" aria-label="Arquitetura: Kong na entrada, três APIs e cinco bancos dentro do cluster AKS na Azure">
+          <div class="node">Cliente</div><div class="wire"></div>
+          <div class="cloud"><small>Azure · AKS</small>
+            <div class="node k">Kong API Gateway<small>JWT · rate limit · CORS</small></div><div class="wire"></div>
+            <div class="rowx"><div class="node">UsersAPI</div><div class="node">CatalogAPI</div><div class="node">PaymentsAPI<small>worker</small></div></div><div class="wire"></div>
+            <div class="rowx"><div class="node db">SQL Server</div><div class="node db">MongoDB</div><div class="node db">Redis</div><div class="node db">RabbitMQ</div><div class="node db">Elastic</div></div>
+          </div>
+          <div class="rowx"><div class="node">Prometheus + Grafana</div><div class="node">Azure Function<small>notificações</small></div><div class="node">Key Vault</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phases">
+      <div><b>1</b><h4>Monolito com DDD</h4><p>API REST em .NET 8, Event Storming, JWT, TDD.</p></div>
+      <div><b>2</b><h4>Microsserviços</h4><p>4 serviços com eventos via RabbitMQ e MassTransit.</p></div>
+      <div><b>3</b><h4>Gateway e observabilidade</h4><p>Kong, Prometheus, Grafana, MongoDB, Redis e Azure Function.</p></div>
+      <div><b>4</b><h4>Nuvem e CI/CD</h4><p>Terraform, GitHub Actions, Trivy, rollback e Elasticsearch.</p></div>
+      <div><b>5</b><h4>Hackathon</h4><p>Fase final do curso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORAL -->
+<section class="band coral" id="coral">
+  <span class="waves" aria-hidden="true"></span>
+  <div class="in proj-grid">
+    <div class="copy">
+      <div class="top"><span class="eyebrow">projeto pessoal</span><span class="tag-proj">projeto 6</span></div>
+      <h2>wiki coral island</h2>
+      <p class="about-p">A wiki do jogo Coral Island <b>traduzida para o português</b> e reunida em uma página só.</p>
+      <ul>
+        <li>Personagens, peixes, itens, oferendas e mergulho</li>
+        <li>Scripts em Python coletam, traduzem e geram o site</li>
+        <li>Traduções em arquivos simples, fáceis de revisar</li>
+      </ul>
+      <div class="pills"><span class="pill">Python</span><span class="pill">Scraping</span><span class="pill">Site estático</span></div>
+    </div>
+    <div class="stage">
+      <div class="phone big"><div class="scr"><div class="ui">
+        <span class="h">Peixes</span>
+        <div class="search">Buscar em português ou inglês…</div>
+        <div class="row"><span><span class="fish"></span>Peixe-palhaço</span><i>Mar</i></div>
+        <div class="row"><span><span class="fish" style="background:#e58a4a"></span>Carpa</span><i>Lago</i></div>
+        <div class="row"><span><span class="fish" style="background:#7b6bd6"></span>Truta</span><i>Rio</i></div>
+        <div class="row"><span><span class="fish" style="background:#3f9d6b"></span>Bagre</span><i>Lagoa</i></div>
+        <div class="tabs" style="background:#fff;color:#4f7a85"><b style="color:#0d6b8c">Peixes</b><span>Pessoas</span><span>Mergulho</span></div>
+      </div></div></div>
+      <span class="spark" style="--s:34px;--c:#ffd89e;left:8%;top:8%"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="band cards" id="cards">
+  <div class="in proj-grid rev">
+    <div class="copy">
+      <div class="top"><span class="eyebrow">ferramenta de estudo</span><span class="tag-proj">projeto 7</span></div>
+      <h2>cards de estudo</h2>
+      <p class="about-p">Gerador de <b>flashcards e quizzes</b> a partir das aulas da pós. Um script lê o conteúdo de cada disciplina e monta a página de revisão.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">HTML gerado</span></div>
+    </div>
+    <div class="stage" style="padding-block:40px">
+      <div class="deck">
+        <div class="fc"><small>metodologias ágeis</small><b>Scrum</b><small></small></div>
+        <div class="fc"><small>metodologias ágeis</small><b>Kanban</b><small></small></div>
+        <div class="fc"><small>pergunta 4 de 20</small><b>Qual é a duração máxima de uma sprint no Scrum?</b><div class="opts"><span>1 semana</span><span>1 mês</span><span>3 meses</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIM -->
+<footer class="band end">
+  <div class="in">
+    <span class="spark" style="--s:46px;--c:var(--sun);left:12%;top:20%"></span>
+    <span class="spark" style="--s:30px;--c:var(--pink);right:14%;top:34%"></span>
+    <h2>obrigada!</h2>
+    <p>Vamos conversar sobre o próximo projeto?</p>
+    <div class="contact">
+      <a href="https://www.linkedin.com/in/laviniaptrab" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/laviniaptrabuco" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="mail">
+      <span id="mailTxt">laviniapedrosat@gmail.com</span>
+      <button type="button" id="copyMail">Copiar e-mail</button>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById("copyMail").addEventListener("click", async e => {
+  const b = e.currentTarget, t = document.getElementById("mailTxt").textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copiado!"; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("mailTxt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecionado, use Ctrl+C"; }
+  setTimeout(() => b.textContent = "Copiar e-mail", 2200);
+});
+</script>
+</body>
+</html>
